@@ -11,6 +11,7 @@
   --api: #0E8C7F;    --api-dark: #0A5F56; --api-soft: #D7EFEC;
   --eng: #E0603A;    --eng-dark: #A53F1C; --eng-soft: #FBE3DA;
   --ai: #6A4FD6;     --ai-dark: #4B33A8;  --ai-soft: #E8E2FB;
+  --wip: #3D4254;    --wip-dark: #14161F; --wip-soft: #E6E7EC; /* em andamento (grafite) */
 
   --dark: #14161F;
   --dark-2: #1E2130;
@@ -222,7 +223,7 @@ svg {
   content: "";
   position: absolute; left: 0; right: 0; top: 11px;
   height: 4px; border-radius: 4px;
-  background: linear-gradient(90deg, var(--api), var(--dev) 25%, var(--dev) 50%, var(--ai) 75%);
+  background: #DCDEE5;
 }
 .timeline li { position: relative; }
 
@@ -231,7 +232,7 @@ svg {
   width: 26px; height: 26px; border-radius: 50%;
   background: #fff; border: 5px solid #9AA0B1;
 }
-/* Status: concluído (verde com ✓), em andamento (azul com centro), planejado (roxo tracejado) */
+/* Status: concluído (verde com ✓), em andamento (grafite com centro), planejado (vazio) */
 .dot--done {
   display: grid; place-items: center;
   background: var(--api); border-color: var(--api); color: #fff;
@@ -239,11 +240,11 @@ svg {
 .dot--done svg { width: 14px; height: 14px; stroke-width: 3.2; }
 .dot--progress {
   display: grid; place-items: center;
-  border-color: var(--dev);
-  box-shadow: 0 0 0 6px #E3E9FB;
+  border-color: var(--wip);
+  box-shadow: 0 0 0 6px var(--wip-soft);
 }
-.dot--progress::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dev); }
-.dot--planned { border: 3px dashed var(--ai); }
+.dot--progress::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--wip); }
+.dot--planned { border-color: #9AA0B1; }
 
 /* Legenda da trajetória */
 .legend {
@@ -255,7 +256,6 @@ svg {
 .dot--sm { width: 14px; height: 14px; border-width: 3px; }
 .dot--sm.dot--progress { box-shadow: none; }
 .dot--sm.dot--progress::after { width: 4px; height: 4px; }
-.dot--sm.dot--planned { border-width: 2px; }
 
 /* Texto só para leitores de tela */
 .sr {
@@ -265,7 +265,7 @@ svg {
 
 .timeline small { display: block; font-size: 14px; color: var(--muted); margin-top: 20px; }
 @media (min-width: 1001px) { .timeline small { min-height: 3.2em; } }
-.timeline small.now { color: #23409F; font-weight: 700; }
+.timeline small.now { color: var(--wip-dark); font-weight: 700; }
 .timeline h3 { font-size: 26px; margin: 4px 0 8px; }
 .timeline p { font-size: 16px; color: var(--ink-2); }
 
