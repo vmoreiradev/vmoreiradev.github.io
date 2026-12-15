@@ -1,6 +1,6 @@
 # vmoreiradev.github.io
 
-Meu site pessoal: quem sou, minha trajetória e para onde estou indo em desenvolvimento, qualidade e segurança de software.
+Meu site pessoal: quem sou, minha trajetória como desenvolvedor back-end e para onde estou indo: AI Engineer.
 
 Feito em HTML, CSS e JavaScript puros, sem frameworks nem etapa de build.
 
